@@ -1,0 +1,86 @@
+
+Running 2 tests using 1 worker
+
+  x  1 [desktop] › e2e\learning.spec.ts:67:3 › Sổ tay kiến thức › tạo bài có khối code, sửa, đọc lại và tải lại trang vẫn còn (1.4s)
+  x  2 [mobile] › e2e\learning.spec.ts:67:3 › Sổ tay kiến thức › tạo bài có khối code, sửa, đọc lại và tải lại trang vẫn còn (2.1s)
+
+
+  1) [desktop] › e2e\learning.spec.ts:67:3 › Sổ tay kiến thức › tạo bài có khối code, sửa, đọc lại và tải lại trang vẫn còn 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 2
+    + Received  + 2
+
+      Object {
+        "background": "rgba(0, 0, 0, 0)",
+    -   "overflowX": "visible",
+    -   "padding": "0px",
+    +   "overflowX": "auto",
+    +   "padding": "13.6px",
+      }
+
+      81 |       return { padding: s.padding, overflowX: s.overflowX, background: s.backgroundColor }
+      82 |     })
+    > 83 |     expect(codeStyle).toEqual({ padding: '0px', overflowX: 'visible', background: 'rgba(0, 0, 0, 0)' })
+         |                       ^
+      84 |     // Nút sao chép nằm trên thanh riêng, không đè lên dòng code.
+      85 |     const copyBox = await page.getByRole('button', { name: 'Sao chép', exact: true }).boundingBox()
+      86 |     const codeBox = await page.locator('pre code.hljs').boundingBox()
+        at C:\Users\NguyenDuy\AppData\Local\Temp\claude\9aa8d5d6a1c2e8f2\4024da31-0cac-4058-90ee-21cf2fdffece\scratchpad\css-old-copy\e2e\learning.spec.ts:83:23
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\learning-Sổ-tay-kiến-thức--8f199-ại-và-tải-lại-trang-vẫn-còn-desktop\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\learning-Sổ-tay-kiến-thức--8f199-ại-và-tải-lại-trang-vẫn-còn-desktop\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\learning-Sổ-tay-kiến-thức--8f199-ại-và-tải-lại-trang-vẫn-còn-desktop\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\learning-Sổ-tay-kiến-thức--8f199-ại-và-tải-lại-trang-vẫn-còn-desktop\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [mobile] › e2e\learning.spec.ts:67:3 › Sổ tay kiến thức › tạo bài có khối code, sửa, đọc lại và tải lại trang vẫn còn 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 2
+    + Received  + 2
+
+      Object {
+        "background": "rgba(0, 0, 0, 0)",
+    -   "overflowX": "visible",
+    -   "padding": "0px",
+    +   "overflowX": "auto",
+    +   "padding": "13.6px",
+      }
+
+      81 |       return { padding: s.padding, overflowX: s.overflowX, background: s.backgroundColor }
+      82 |     })
+    > 83 |     expect(codeStyle).toEqual({ padding: '0px', overflowX: 'visible', background: 'rgba(0, 0, 0, 0)' })
+         |                       ^
+      84 |     // Nút sao chép nằm trên thanh riêng, không đè lên dòng code.
+      85 |     const copyBox = await page.getByRole('button', { name: 'Sao chép', exact: true }).boundingBox()
+      86 |     const codeBox = await page.locator('pre code.hljs').boundingBox()
+        at C:\Users\NguyenDuy\AppData\Local\Temp\claude\9aa8d5d6a1c2e8f2\4024da31-0cac-4058-90ee-21cf2fdffece\scratchpad\css-old-copy\e2e\learning.spec.ts:83:23
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\learning-Sổ-tay-kiến-thức--8f199-ại-và-tải-lại-trang-vẫn-còn-mobile\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\learning-Sổ-tay-kiến-thức--8f199-ại-và-tải-lại-trang-vẫn-còn-mobile\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\learning-Sổ-tay-kiến-thức--8f199-ại-và-tải-lại-trang-vẫn-còn-mobile\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\learning-Sổ-tay-kiến-thức--8f199-ại-và-tải-lại-trang-vẫn-còn-mobile\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    [desktop] › e2e\learning.spec.ts:67:3 › Sổ tay kiến thức › tạo bài có khối code, sửa, đọc lại và tải lại trang vẫn còn 
+    [mobile] › e2e\learning.spec.ts:67:3 › Sổ tay kiến thức › tạo bài có khối code, sửa, đọc lại và tải lại trang vẫn còn 

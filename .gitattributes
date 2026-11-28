@@ -1,0 +1,6 @@
+# Giữ xuống dòng LF trong repo và thư mục làm việc (Git trên Windows mặc định đổi sang CRLF).
+* text=auto eol=lf
+*.png binary
+*.webp binary
+*.gif binary
+*.woff2 binary

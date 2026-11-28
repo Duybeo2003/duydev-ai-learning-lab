@@ -1,0 +1,24 @@
+{
+  "name": "Duy Dev — AI Learning Lab",
+  "short_name": "AI Lab",
+  "description": "Sổ ghi chú học tập dùng hằng ngày: học AI, AI Automation và Claude Skills qua từng dự án thực tế. Dữ liệu nằm trong trình duyệt, chạy được khi offline.",
+  "lang": "vi",
+  "dir": "ltr",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f5f8f7",
+  "theme_color": "#f5f8f7",
+  "categories": ["education", "productivity"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Ghi chú mới", "url": "./#/notes/new" },
+    { "name": "Ôn tập", "url": "./#/review" }
+  ]
+}

@@ -1,0 +1,12 @@
+81,86c81,82
+< /*
+<  * Khối code (CodeBlock) nằm trong .not-prose, tự có khung; code không xuống dòng giữa từ, cuộn ngang trong khối <pre>.
+<  * Bộ chọn có .not-prose để thắng `pre code.hljs { padding: 1em; overflow-x: auto }` và `.hljs { background: #fff }`
+<  * của highlight.js/styles/github.css (nạp sau, trong chunk MarkdownView) — nếu không, khoảng đệm bị gấp đôi và có hai thanh cuộn lồng nhau.
+<  */
+< .not-prose pre code.hljs {
+---
+> /* Khối code (CodeBlock) nằm trong .not-prose, tự có khung; code không xuống dòng giữa từ, cuộn ngang trong khối. */
+> pre code.hljs {
+89d84
+<   overflow-x: visible;

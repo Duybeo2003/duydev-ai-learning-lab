@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: plans-topic-delete-with-links
+expected_outcome: |
+  Kế hoạch nêu tiêu chí đạt kiểm chứng được; ghi dữ liệu qua commit() trong khóa Web Locks;
+  bài học, skill, workflow gắn chủ đề chuyển về "Chưa phân loại" (topicId = null) mà nội dung giữ nguyên;
+  hộp thoại xác nhận nêu số mục bị ảnh hưởng; tiến độ x/N đổi theo tổng chủ đề;
+  có unit test cho reducer và bước ghi nhật ký vào docs/skill-usage.md.

@@ -1,0 +1,95 @@
+08:11:35
+
+> duy-dev-ai-learning-lab@0.1.0 test:e2e
+> playwright test --reporter=line,html
+
+
+Running 84 tests using 1 worker
+
+[1/84] [desktop] › e2e\daily-m3.spec.ts:20:3 › M3 · Học hằng ngày › lộ trình gọn mở trang chủ đề; checklist thêm/đổi tên/sắp xếp/tick/xóa; xong hết chỉ GỢI Ý hoàn thành
+[2/84] [desktop] › e2e\daily-m3.spec.ts:74:3 › M3 · Học hằng ngày › phiên học: bắt đầu, đồng hồ chạy, tải lại vẫn còn, dừng ghi phút; thêm/sửa/xóa tay; không ghi tương lai
+[3/84] [desktop] › e2e\daily-m3.spec.ts:131:3 › M3 · Học hằng ngày › ôn tập: "Cần ôn lại" đến hạn ngay, thẻ "::" hiện đáp án, Nhớ rồi/Chưa nhớ đẩy lịch, ngày sau đến hạn lại, bỏ khỏi ôn tập; câu hỏi còn mở
+[4/84] [desktop] › e2e\daily-m3.spec.ts:198:3 › M3 · Học hằng ngày › nhật ký hôm nay: tạo một lần theo mẫu rồi mở lại (cả từ Ctrl+K); lọc "Nhật ký" trong Ghi chú
+[5/84] [desktop] › e2e\daily-m3.spec.ts:229:3 › M3 · Học hằng ngày › Hôm nay: "Tuần này" và lịch nhiệt chỉ tính dữ liệu thật; phím mũi tên xem từng ngày; bảng dữ liệu; Ôn tập trên thanh điều hướng
+[6/84] [desktop] › e2e\data.spec.ts:17:3 › Xuất, nhập, hợp nhất › xuất rồi xóa toàn bộ rồi nhập lại (thay thế) khôi phục đủ; hợp nhất cùng file không nhân đôi; ghi mốc sao lưu
+[7/84] [desktop] › e2e\data.spec.ts:76:3 › Xuất, nhập, hợp nhất › từ chối file sai định dạng và báo lỗi kèm vị trí
+[8/84] [desktop] › e2e\data.spec.ts:87:3 › Dữ liệu phiên bản cũ (v1, thời localStorage) › mở app với dữ liệu v1 trong localStorage: chuyển sang IndexedDB v3, bản gốc trong localStorage giữ nguyên, không mất nội dung
+[9/84] [desktop] › e2e\data.spec.ts:118:3 › Dữ liệu phiên bản cũ (v1, thời localStorage) › nhập file sao lưu định dạng v1
+[10/84] [desktop] › e2e\data.spec.ts:134:3 › An toàn nội dung › ảnh ngoài không được tải, link javascript: thành chữ, HTML thô không thành phần tử (nhập tay và nhập từ JSON)
+[11/84] [desktop] › e2e\learning.spec.ts:6:3 › Khởi tạo, lộ trình và tổng quan › lần đầu mở: 12 chủ đề, 5 chủ đề Claude Skills chưa bắt đầu có tài liệu; số liệu 0 và mẫu số đổi theo tổng chủ đề
+[12/84] [desktop] › e2e\learning.spec.ts:53:3 › Khởi tạo, lộ trình và tổng quan › đổi trạng thái chủ đề cập nhật Hôm nay (việc tiếp theo tick được), Tổng quan và hoạt động; sắp xếp lên/xuống
+[13/84] [desktop] › e2e\learning.spec.ts:89:3 › Ghi chú › tạo ghi chú có khối code, sửa, đọc lại và tải lại trang vẫn còn
+[14/84] [desktop] › e2e\learning.spec.ts:126:3 › Ghi chú › mẫu ghi chú, ghi nhanh từ Hôm nay và từ nút "+" (dữ liệu thử)
+[15/84] [desktop] › e2e\learning.spec.ts:151:3 › Ghi chú › xóa ghi chú vào thùng rác, khôi phục nguyên vẹn, xóa vĩnh viễn có xác nhận
+[16/84] [desktop] › e2e\learning.spec.ts:175:3 › Ghi chú › tìm kiếm có dấu/không dấu và lọc theo chủ đề, thẻ, trạng thái, ghim
+[17/84] [desktop] › e2e\learning.spec.ts:220:3 › Ghi chú › ghi bài từ tài liệu (nhập tay, chưa kết nối AI): phải kiểm tra trước khi lưu
+[18/84] [desktop] › e2e\learning.spec.ts:240:3 › Lưu trữ khác thực thi › không có nút chạy skill/workflow; ghi rõ bản sao lưu không phải gói skill
+[19/84] [desktop] › e2e\learning.spec.ts:257:3 › Lưu trữ khác thực thi › skill: tạo, xem, sửa phiên bản; xóa vào thùng rác rồi khôi phục; lọc skill
+[20/84] [desktop] › e2e\mobile.spec.ts:4:3 › Giao diện máy tính và điện thoại › điều hướng (thanh bên trái / tab dưới + "Thêm"), không tràn ngang ở các trang, chụp ảnh từng trang
+[21/84] [desktop] › e2e\notes-m2.spec.ts:7:3 › M2 · Trình soạn ghi chú › thanh công cụ, menu "/" chèn bảng, "[[" chèn liên kết; ghi chú đích hiện "Được nhắc đến trong"; xem trước
+[22/84] [desktop] › e2e\notes-m2.spec.ts:51:3 › M2 · Trình soạn ghi chú › tự lưu: ghi chú mới được tạo khi ngừng gõ, sửa tiếp thì tự lưu tiếp, không làm ngập nhật ký, rời trang không bị hỏi
+[23/84] [desktop] › e2e\notes-m2.spec.ts:96:3 › M2 · Trình soạn ghi chú › bấm Ctrl+S trong lúc đang tự lưu: lưu tay chạy sau đó với bản mới nhất, không tạo ghi chú trùng, không báo xung đột giả
+[24/84] [desktop] › e2e\notes-m2.spec.ts:121:3 › M2 · Trình soạn ghi chú › menu "[[" đang mở mà con trỏ di chuyển đi chỗ khác (Home) thì Enter không chèn nhầm
+[25/84] [desktop] › e2e\notes-m2.spec.ts:136:3 › M2 · Tìm nhanh, phím tắt, danh sách, xuất › Ctrl+K tìm không dấu ra ghi chú và lệnh; phím N mở ghi nhanh; ? mở danh sách phím tắt
+[26/84] [desktop] › e2e\notes-m2.spec.ts:163:3 › M2 · Tìm nhanh, phím tắt, danh sách, xuất › danh sách ghi chú: lọc yêu thích, sắp xếp tên, xem dạng thẻ; giữ lựa chọn trên URL khi tải lại
+[27/84] [desktop] › e2e\notes-m2.spec.ts:188:3 › M2 · Tìm nhanh, phím tắt, danh sách, xuất › xuất: .md của một ghi chú (có frontmatter), .zip toàn bộ ghi chú; bản in chỉ còn nội dung
+[28/84] [desktop] › e2e\robustness.spec.ts:5:3 › Lỗi lưu › hết dung lượng: không báo "Đã lưu", giữ nội dung đang soạn, dữ liệu cũ nguyên vẹn, bản nháp khôi phục được
+[29/84] [desktop] › e2e\robustness.spec.ts:35:3 › Nhiều tab › 2 tab cùng chờ khóa ghi rồi lưu 2 bài khác nhau: tab sau đọc bản mới nhất, cả hai bài đều còn
+[30/84] [desktop] › e2e\robustness.spec.ts:74:3 › Nhiều tab › cùng sửa một ghi chú: báo xung đột, không ghi đè ngầm; xác nhận ghi đè đã cũ bị từ chối khi tab kia sửa tiếp
+[31/84] [desktop] › e2e\robustness.spec.ts:115:3 › Nhiều tab › ghi chú bị chuyển vào thùng rác rồi xóa vĩnh viễn ở tab khác: báo rõ từng bước, có lựa chọn lưu thành bản mới
+[32/84] [desktop] › e2e\robustness.spec.ts:137:3 › Nhiều tab › thay thế dữ liệu khi tab khác vừa lưu: từ chối, tính lại bản xem trước, xác nhận lại mới ghi
+[33/84] [desktop] › e2e\robustness.spec.ts:163:3 › Nhiều tab › bản nháp còn sau khi tải lại trong cùng phiên tab
+[34/84] [desktop] › e2e\save-guards.spec.ts:67:3 › Chốt lưu: Ctrl+S và tab khác lưu (F11) › Ctrl+S nhiều lần khi đang lưu: chỉ 1 lệnh ghi, không tạo bài trùng
+[35/84] [desktop] › e2e\save-guards.spec.ts:104:3 › Chốt lưu: Ctrl+S và tab khác lưu (F11) › chế độ chỉ đọc: Ctrl+S không gửi lệnh ghi, bản hỏng giữ nguyên, nội dung đang soạn còn
+[36/84] [desktop] › e2e\save-guards.spec.ts:121:3 › Chốt lưu: Ctrl+S và tab khác lưu (F11) › tab khác lưu: tab đang chỉ đọc cập nhật trạng thái ghi và thông báo, bản nháp còn, lưu không ghi đè dữ liệu mới
+[37/84] [desktop] › e2e\shell.spec.ts:5:3 › Bố cục ứng dụng (M1) › mở app vào trang Hôm nay: việc tiếp theo, ghi nhanh, cần ôn nằm trong màn hình đầu; chụp sáng và tối
+[38/84] [desktop] › e2e\shell.spec.ts:28:3 › Bố cục ứng dụng (M1) › trình soạn dài: thanh "Lưu" dính đáy luôn thấy được, không bị thanh tab (điện thoại) che
+[39/84] [desktop] › e2e\skills-workflows.spec.ts:4:3 › Kiểm chứng skill gắn với lần thử và bản nội dung › chỉ lần thử có dùng skill + Đạt mới kiểm chứng được; không tự suy ra; sửa nội dung thì cần kiểm chứng lại
+[40/84] [desktop] › e2e\skills-workflows.spec.ts:64:3 › Liên kết kiến thức và xóa skill › liên kết skill với ghi chú (hai phía) và với bước workflow; skill vào thùng rác giữ liên kết; xóa vĩnh viễn chỉ gỡ liên kết, giữ nội dung
+[41/84] [desktop] › e2e\skills-workflows.spec.ts:145:3 › Workflow › tạo workflow có bước AI (prompt), rẽ nhánh, người kiểm tra; xem sơ đồ; ghi lần chạy Thành công
+[42/84] [desktop] › e2e\smoke.spec.ts:3:1 › app mở vào trang Hôm nay, dữ liệu khởi đầu đúng và chụp ảnh giao diện
+[43/84] [mobile] › e2e\daily-m3.spec.ts:20:3 › M3 · Học hằng ngày › lộ trình gọn mở trang chủ đề; checklist thêm/đổi tên/sắp xếp/tick/xóa; xong hết chỉ GỢI Ý hoàn thành
+[44/84] [mobile] › e2e\daily-m3.spec.ts:74:3 › M3 · Học hằng ngày › phiên học: bắt đầu, đồng hồ chạy, tải lại vẫn còn, dừng ghi phút; thêm/sửa/xóa tay; không ghi tương lai
+[45/84] [mobile] › e2e\daily-m3.spec.ts:131:3 › M3 · Học hằng ngày › ôn tập: "Cần ôn lại" đến hạn ngay, thẻ "::" hiện đáp án, Nhớ rồi/Chưa nhớ đẩy lịch, ngày sau đến hạn lại, bỏ khỏi ôn tập; câu hỏi còn mở
+[46/84] [mobile] › e2e\daily-m3.spec.ts:198:3 › M3 · Học hằng ngày › nhật ký hôm nay: tạo một lần theo mẫu rồi mở lại (cả từ Ctrl+K); lọc "Nhật ký" trong Ghi chú
+[47/84] [mobile] › e2e\daily-m3.spec.ts:229:3 › M3 · Học hằng ngày › Hôm nay: "Tuần này" và lịch nhiệt chỉ tính dữ liệu thật; phím mũi tên xem từng ngày; bảng dữ liệu; Ôn tập trên thanh điều hướng
+[48/84] [mobile] › e2e\data.spec.ts:17:3 › Xuất, nhập, hợp nhất › xuất rồi xóa toàn bộ rồi nhập lại (thay thế) khôi phục đủ; hợp nhất cùng file không nhân đôi; ghi mốc sao lưu
+[49/84] [mobile] › e2e\data.spec.ts:76:3 › Xuất, nhập, hợp nhất › từ chối file sai định dạng và báo lỗi kèm vị trí
+[50/84] [mobile] › e2e\data.spec.ts:87:3 › Dữ liệu phiên bản cũ (v1, thời localStorage) › mở app với dữ liệu v1 trong localStorage: chuyển sang IndexedDB v3, bản gốc trong localStorage giữ nguyên, không mất nội dung
+[51/84] [mobile] › e2e\data.spec.ts:118:3 › Dữ liệu phiên bản cũ (v1, thời localStorage) › nhập file sao lưu định dạng v1
+[52/84] [mobile] › e2e\data.spec.ts:134:3 › An toàn nội dung › ảnh ngoài không được tải, link javascript: thành chữ, HTML thô không thành phần tử (nhập tay và nhập từ JSON)
+[53/84] [mobile] › e2e\learning.spec.ts:6:3 › Khởi tạo, lộ trình và tổng quan › lần đầu mở: 12 chủ đề, 5 chủ đề Claude Skills chưa bắt đầu có tài liệu; số liệu 0 và mẫu số đổi theo tổng chủ đề
+[54/84] [mobile] › e2e\learning.spec.ts:53:3 › Khởi tạo, lộ trình và tổng quan › đổi trạng thái chủ đề cập nhật Hôm nay (việc tiếp theo tick được), Tổng quan và hoạt động; sắp xếp lên/xuống
+[55/84] [mobile] › e2e\learning.spec.ts:89:3 › Ghi chú › tạo ghi chú có khối code, sửa, đọc lại và tải lại trang vẫn còn
+[56/84] [mobile] › e2e\learning.spec.ts:126:3 › Ghi chú › mẫu ghi chú, ghi nhanh từ Hôm nay và từ nút "+" (dữ liệu thử)
+[57/84] [mobile] › e2e\learning.spec.ts:151:3 › Ghi chú › xóa ghi chú vào thùng rác, khôi phục nguyên vẹn, xóa vĩnh viễn có xác nhận
+[58/84] [mobile] › e2e\learning.spec.ts:175:3 › Ghi chú › tìm kiếm có dấu/không dấu và lọc theo chủ đề, thẻ, trạng thái, ghim
+[59/84] [mobile] › e2e\learning.spec.ts:220:3 › Ghi chú › ghi bài từ tài liệu (nhập tay, chưa kết nối AI): phải kiểm tra trước khi lưu
+[60/84] [mobile] › e2e\learning.spec.ts:240:3 › Lưu trữ khác thực thi › không có nút chạy skill/workflow; ghi rõ bản sao lưu không phải gói skill
+[61/84] [mobile] › e2e\learning.spec.ts:257:3 › Lưu trữ khác thực thi › skill: tạo, xem, sửa phiên bản; xóa vào thùng rác rồi khôi phục; lọc skill
+[62/84] [mobile] › e2e\mobile.spec.ts:4:3 › Giao diện máy tính và điện thoại › điều hướng (thanh bên trái / tab dưới + "Thêm"), không tràn ngang ở các trang, chụp ảnh từng trang
+[63/84] [mobile] › e2e\notes-m2.spec.ts:7:3 › M2 · Trình soạn ghi chú › thanh công cụ, menu "/" chèn bảng, "[[" chèn liên kết; ghi chú đích hiện "Được nhắc đến trong"; xem trước
+[64/84] [mobile] › e2e\notes-m2.spec.ts:51:3 › M2 · Trình soạn ghi chú › tự lưu: ghi chú mới được tạo khi ngừng gõ, sửa tiếp thì tự lưu tiếp, không làm ngập nhật ký, rời trang không bị hỏi
+[65/84] [mobile] › e2e\notes-m2.spec.ts:96:3 › M2 · Trình soạn ghi chú › bấm Ctrl+S trong lúc đang tự lưu: lưu tay chạy sau đó với bản mới nhất, không tạo ghi chú trùng, không báo xung đột giả
+[66/84] [mobile] › e2e\notes-m2.spec.ts:121:3 › M2 · Trình soạn ghi chú › menu "[[" đang mở mà con trỏ di chuyển đi chỗ khác (Home) thì Enter không chèn nhầm
+[67/84] [mobile] › e2e\notes-m2.spec.ts:136:3 › M2 · Tìm nhanh, phím tắt, danh sách, xuất › Ctrl+K tìm không dấu ra ghi chú và lệnh; phím N mở ghi nhanh; ? mở danh sách phím tắt
+[68/84] [mobile] › e2e\notes-m2.spec.ts:163:3 › M2 · Tìm nhanh, phím tắt, danh sách, xuất › danh sách ghi chú: lọc yêu thích, sắp xếp tên, xem dạng thẻ; giữ lựa chọn trên URL khi tải lại
+[69/84] [mobile] › e2e\notes-m2.spec.ts:188:3 › M2 · Tìm nhanh, phím tắt, danh sách, xuất › xuất: .md của một ghi chú (có frontmatter), .zip toàn bộ ghi chú; bản in chỉ còn nội dung
+[70/84] [mobile] › e2e\robustness.spec.ts:5:3 › Lỗi lưu › hết dung lượng: không báo "Đã lưu", giữ nội dung đang soạn, dữ liệu cũ nguyên vẹn, bản nháp khôi phục được
+[71/84] [mobile] › e2e\robustness.spec.ts:35:3 › Nhiều tab › 2 tab cùng chờ khóa ghi rồi lưu 2 bài khác nhau: tab sau đọc bản mới nhất, cả hai bài đều còn
+[72/84] [mobile] › e2e\robustness.spec.ts:74:3 › Nhiều tab › cùng sửa một ghi chú: báo xung đột, không ghi đè ngầm; xác nhận ghi đè đã cũ bị từ chối khi tab kia sửa tiếp
+[73/84] [mobile] › e2e\robustness.spec.ts:115:3 › Nhiều tab › ghi chú bị chuyển vào thùng rác rồi xóa vĩnh viễn ở tab khác: báo rõ từng bước, có lựa chọn lưu thành bản mới
+[74/84] [mobile] › e2e\robustness.spec.ts:137:3 › Nhiều tab › thay thế dữ liệu khi tab khác vừa lưu: từ chối, tính lại bản xem trước, xác nhận lại mới ghi
+[75/84] [mobile] › e2e\robustness.spec.ts:163:3 › Nhiều tab › bản nháp còn sau khi tải lại trong cùng phiên tab
+[76/84] [mobile] › e2e\save-guards.spec.ts:67:3 › Chốt lưu: Ctrl+S và tab khác lưu (F11) › Ctrl+S nhiều lần khi đang lưu: chỉ 1 lệnh ghi, không tạo bài trùng
+[77/84] [mobile] › e2e\save-guards.spec.ts:104:3 › Chốt lưu: Ctrl+S và tab khác lưu (F11) › chế độ chỉ đọc: Ctrl+S không gửi lệnh ghi, bản hỏng giữ nguyên, nội dung đang soạn còn
+[78/84] [mobile] › e2e\save-guards.spec.ts:121:3 › Chốt lưu: Ctrl+S và tab khác lưu (F11) › tab khác lưu: tab đang chỉ đọc cập nhật trạng thái ghi và thông báo, bản nháp còn, lưu không ghi đè dữ liệu mới
+[79/84] [mobile] › e2e\shell.spec.ts:5:3 › Bố cục ứng dụng (M1) › mở app vào trang Hôm nay: việc tiếp theo, ghi nhanh, cần ôn nằm trong màn hình đầu; chụp sáng và tối
+[80/84] [mobile] › e2e\shell.spec.ts:28:3 › Bố cục ứng dụng (M1) › trình soạn dài: thanh "Lưu" dính đáy luôn thấy được, không bị thanh tab (điện thoại) che
+[81/84] [mobile] › e2e\skills-workflows.spec.ts:4:3 › Kiểm chứng skill gắn với lần thử và bản nội dung › chỉ lần thử có dùng skill + Đạt mới kiểm chứng được; không tự suy ra; sửa nội dung thì cần kiểm chứng lại
+[82/84] [mobile] › e2e\skills-workflows.spec.ts:64:3 › Liên kết kiến thức và xóa skill › liên kết skill với ghi chú (hai phía) và với bước workflow; skill vào thùng rác giữ liên kết; xóa vĩnh viễn chỉ gỡ liên kết, giữ nội dung
+[83/84] [mobile] › e2e\skills-workflows.spec.ts:145:3 › Workflow › tạo workflow có bước AI (prompt), rẽ nhánh, người kiểm tra; xem sơ đồ; ghi lần chạy Thành công
+[84/84] [mobile] › e2e\smoke.spec.ts:3:1 › app mở vào trang Hôm nay, dữ liệu khởi đầu đúng và chụp ảnh giao diện
+  84 passed (5.4m)
+exit: 0
+08:17:01
