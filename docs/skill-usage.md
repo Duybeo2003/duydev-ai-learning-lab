@@ -506,3 +506,12 @@ Ghi chú: `claude-api` chỉ được nạp một lần lúc lập kế hoạch.
 - **Bằng chứng:** `docs/evidence/e2e-m5.log`, `playwright-report/index.html`, ảnh `offline-mobile.png` (đã xem: app mở khi mất mạng, toast "Đã lưu ghi chú."), `public/icons/*.png` (đã xem).
 - **CHƯA CHẠY / kiểm tra tay còn lại:** cài PWA thật từ `localhost:4173` rồi tắt server và mở từ biểu tượng (E2E chỉ giả lập mất mạng trong cùng trình duyệt); thông báo "Có bản mới" với hai bản build thật (logic có unit test, chưa có E2E); mạng chậm (#6); iOS/Safari; **đưa lên GitHub Pages: chưa làm, chờ người dùng đồng ý và cung cấp tài khoản**.
 - **M6 (đồng bộ và AI phía server): KHÔNG bắt đầu.** Theo kế hoạch đã duyệt, chỉ bắt đầu khi người dùng chọn nơi host, cung cấp API key và hạn mức chi phí.
+
+### Phát hành · GitHub (2026-11-28)
+- **Theo yêu cầu của người dùng:** "Đưa lên github cho tôi" rồi "Chuyển repo sang công khai và bật GitHub Pages cho tôi". Không dùng skill nào; đăng nhập bằng thông tin GitHub mà Git Credential Manager đã lưu (tài khoản `Duybeo2003`, quyền `repo`, `workflow`; máy chưa có GitHub CLI). Token không in ra.
+- **Đã làm:**
+  - `git init` (nhánh `main`), danh tính commit chỉ cho repo này: `Duybeo2003` + email noreply của GitHub; thêm `.gitattributes` (LF); trước khi đẩy đã rà: không có file bí mật, API key hay email;
+  - tạo repo riêng tư `Duybeo2003/duydev-ai-learning-lab`, đẩy commit `8ba25ab` (260 file); SHA trên GitHub khớp bản trên máy;
+  - chuyển repo sang **công khai**; bật Pages với nguồn GitHub Actions; chạy workflow `deploy-pages.yml` (run #1: build thành công, deploy thành công).
+- **Kiểm tra website thật** https://duybeo2003.github.io/duydev-ai-learning-lab/ bằng Chrome (script kiểm tra tạm, máy tính 1280×800 + điện thoại Pixel 7): HTTP 200; trang Hôm nay hiển thị; có CSP; **ghi được** (HTTPS có Web Locks, không rơi vào chế độ chỉ đọc); service worker scope đúng đường dẫn con và điều khiển trang; manifest đúng; mất mạng vẫn mở được cả trang tách gói; không vi phạm CSP, không request ra ngoài `duybeo2003.github.io`, không lỗi JS. Cả hai cấu hình: 11/11 mục đạt. Ảnh `live-pages-desktop.png`, `live-pages-mobile.png` (đã xem bản điện thoại).
+- **CHƯA CHẠY:** cài thật lên điện thoại (Thêm vào màn hình chính) — cần người dùng làm trên máy của mình.

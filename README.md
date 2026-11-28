@@ -40,7 +40,9 @@ Ghi chú:
 - CSP chỉ nới đúng một chỉ thị: `worker-src 'self'` (lý do ở `CLAUDE.md` quy tắc 10).
 - Icon tạo từ biểu tượng của ứng dụng bằng `node scripts/make-icons.mjs` (vẽ bằng Chrome, không tải gì từ mạng).
 
-### Dùng trên điện thoại: đưa lên GitHub Pages (khi bạn đồng ý)
+### Dùng trên điện thoại: GitHub Pages
+
+Bản đang chạy: **https://duybeo2003.github.io/duydev-ai-learning-lab/** (repo công khai `Duybeo2003/duydev-ai-learning-lab`). Mỗi lần muốn cập nhật website: đẩy mã lên `main` rồi chạy lại workflow (bước 3 bên dưới).
 
 Điện thoại cần HTTPS (mở qua `http://192.168.x.x` sẽ là chế độ chỉ đọc). Workflow `.github/workflows/deploy-pages.yml` đã có sẵn và **chỉ chạy khi bạn bấm**, không tự chạy khi push:
 
@@ -207,7 +209,7 @@ Các mốc đã duyệt trong `docs/redesign-plan.md`:
 1. ~~M2 Ghi chú~~: đã xong (xem phần "Chức năng đã hoạt động").
 2. ~~M3 Học hằng ngày~~: đã xong (trang chủ đề, phiên học, nhật ký, ôn tập, thống kê tuần và lịch nhiệt).
 3. ~~M4 Nội dung và an toàn dữ liệu~~: đã xong (thư viện tài liệu, ảnh trong ghi chú, sao lưu kèm ảnh, tự sao lưu vào file, lưu trữ lâu dài, nhắc sao lưu).
-4. ~~M5 PWA~~: đã xong (cài thành ứng dụng, chạy offline, thông báo bản mới, workflow GitHub Pages đã chuẩn bị). **Đưa lên host chỉ làm khi bạn đồng ý**, bằng tài khoản của bạn.
+4. ~~M5 PWA~~: đã xong (cài thành ứng dụng, chạy offline, thông báo bản mới). Đã đưa lên GitHub Pages: https://duybeo2003.github.io/duydev-ai-learning-lab/
 5. M6 (cần bạn quyết định nơi host, API key và hạn mức chi phí): đồng bộ giữa các máy, AI phía server.
 
 Ngoài kế hoạch: xuất `SKILL.md` hoặc gói ZIP theo định dạng của nơi cài skill; nhập workflow từ file JSON của n8n.
