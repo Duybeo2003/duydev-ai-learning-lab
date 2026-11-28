@@ -1,4 +1,5 @@
 import { makeActivity, newSession, nowIso } from '../domain/factories'
+import type { SyncItem } from '../storage/syncMerge'
 import { minutesBetween } from '../domain/sessions'
 import { scheduleNext, type ReviewOutcome } from '../domain/review'
 import type { Card } from '../domain/cards'
@@ -247,6 +248,10 @@ export const actions = {
       // Ôn thẻ được đếm trong meta.reviewsByDay; không ghi mỗi thẻ một dòng hoạt động (tránh đẩy các hoạt động khác ra khỏi nhật ký).
       activity: null,
     }
+  },
+  /** Áp dụng dữ liệu nhận từ máy chủ đồng bộ (không ghi dòng hoạt động: đồng bộ là việc của hệ thống, không phải người dùng). */
+  applySync(items: SyncItem[], replace = false, keepLocalOrder = false): Action {
+    return { type: 'sync/apply', items, replace, keepLocalOrder, at: nowIso() }
   },
   recordBackup(exportedRevision: number): Action {
     return { type: 'meta/recordBackup', at: nowIso(), revision: exportedRevision }

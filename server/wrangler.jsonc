@@ -1,0 +1,25 @@
+// Cấu hình Cloudflare Worker cho máy chủ đồng bộ (M6). Gói miễn phí.
+// Các bước (xem README, mục "Đồng bộ giữa các máy"):
+//   npx wrangler login
+//   npx wrangler d1 create duydev-ai-lab-sync          → chép database_id vào bên dưới
+//   npx wrangler d1 migrations apply duydev-ai-lab-sync --remote
+//   npx wrangler secret put SYNC_TOKEN                  → dán mã đồng bộ (ít nhất 24 ký tự)
+//   npx wrangler deploy
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "duydev-ai-lab-sync",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  "vars": {
+    "ALLOWED_ORIGINS": "https://duybeo2003.github.io,http://localhost:4173,http://localhost:5173"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "duydev-ai-lab-sync",
+      "database_id": "CHUA_TAO",
+      "migrations_dir": "migrations"
+    }
+  ]
+}

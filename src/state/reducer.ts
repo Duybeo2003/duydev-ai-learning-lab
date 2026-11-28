@@ -24,6 +24,7 @@ import type {
 } from '../domain/types'
 import { MAX_ACTIVITY, REVIEW_DAYS_KEPT } from '../domain/types'
 import { dropForeignRunning, mergeData, sanitizeRefs } from '../storage/backup'
+import { applyRemote, type SyncItem } from '../storage/syncMerge'
 
 /**
  * Reducer thuần: id/thời gian/sự kiện hoạt động được tạo sẵn trong action (state/actions.ts).
@@ -72,6 +73,8 @@ export type Action =
   /** reviewedOn: ngày của một lần ôn thật (đếm vào thống kê); null = chỉ đổi lịch (vào/bỏ hàng ôn). status: đổi trạng thái kèm theo (bỏ khỏi hàng ôn). */
   | { type: 'review/note'; noteId: ID; review: ReviewState | null; status?: NoteStatus; reviewedOn: LocalDate | null; at: ISODateTime; activity: ActivityEvent | null }
   | { type: 'review/card'; state: CardState; reviewedOn: LocalDate; activity: ActivityEvent | null }
+  /** Đồng bộ (M6): áp dụng bản ghi từ máy chủ; replace = dựng lại dữ liệu học của máy này từ máy chủ. */
+  | { type: 'sync/apply'; items: SyncItem[]; replace: boolean; at: ISODateTime; keepLocalOrder?: boolean }
   /** revision: revision của dữ liệu đã nằm trong file sao lưu. */
   | { type: 'meta/recordBackup'; at: ISODateTime; revision: number }
   | { type: 'data/replace'; data: AppData; activity: ActivityEvent }
@@ -505,6 +508,8 @@ export function reducer(data: AppData, action: Action): AppData {
         },
       }
 
+    case 'sync/apply':
+      return applyRemote(data, action.items, { replace: action.replace, now: action.at, keepLocalOrder: action.keepLocalOrder })
     case 'data/replace': {
       // Khôi phục từ sao lưu: giữ mốc revision/sao lưu của kho này, lấy thống kê ôn của bản sao lưu;
       // phiên "đang chạy" trong file (bấm ở máy/lúc khác) không được chạy tiếp ở đây.

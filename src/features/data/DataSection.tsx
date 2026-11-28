@@ -21,6 +21,7 @@ import { PageSection } from '../../components/layout/Page'
 import { downloadBlob, downloadText } from './download'
 import { useBackupExport } from './useBackupExport'
 import { AutoBackupPanel } from './AutoBackupPanel'
+import { SyncPanel } from './SyncPanel'
 import { notesToFiles } from '../../domain/exportMd'
 import { alive } from '../../domain/trash'
 
@@ -293,6 +294,8 @@ export function DataSection() {
             <dd>{writable ? 'Ghi được (có khóa ghi giữa các tab)' : 'Chỉ đọc'}</dd>
           </dl>
         </Panel>
+
+        <SyncPanel />
 
         <AutoBackupPanel />
 

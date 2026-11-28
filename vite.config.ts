@@ -9,13 +9,26 @@ import { serviceWorkerPlugin } from './tools/swPlugin.ts'
  * - Chỉ chèn khi build: chế độ dev cần script nội tuyến và WebSocket cho HMR.
  * - `connect-src` chỉ chặn fetch/XHR/WebSocket; ảnh, link và form được xử lý ở mức component.
  */
+/**
+ * M6: máy chủ đồng bộ riêng của người dùng (Cloudflare Worker), đặt khi build bằng VITE_SYNC_URL. connect-src chỉ thêm
+ * đúng origin đó (lý do ở CLAUDE.md quy tắc 10). Không đặt thì giữ 'self' như trước.
+ */
+function syncOrigin(): string | null {
+  const raw = process.env.VITE_SYNC_URL
+  if (!raw) return null
+  const url = new URL(raw)
+  if (url.protocol !== 'https:' && url.hostname !== 'localhost') throw new Error('VITE_SYNC_URL phải là https:// (hoặc http://localhost khi thử)')
+  return url.origin
+}
+const SYNC_ORIGIN = syncOrigin()
+
 export const CONTENT_SECURITY_POLICY = [
   "default-src 'none'",
   "script-src 'self'",
   "style-src 'self'",
   "img-src 'self' data: blob:",
   "font-src 'self'",
-  "connect-src 'self'",
+  SYNC_ORIGIN ? `connect-src 'self' ${SYNC_ORIGIN}` : "connect-src 'self'",
   "manifest-src 'self'",
   "base-uri 'none'",
   "form-action 'none'",
@@ -45,7 +58,7 @@ export default defineConfig({
   build: { assetsInlineLimit: 0 },
   plugins: [react(), tailwindcss(), contentSecurityPolicy(), serviceWorkerPlugin()],
   test: {
-    include: ['src/**/*.test.ts', 'src/**/*.test.tsx'],
+    include: ['src/**/*.test.ts', 'src/**/*.test.tsx', 'server/**/*.test.ts'],
     css: false,
     environment: 'node',
   },

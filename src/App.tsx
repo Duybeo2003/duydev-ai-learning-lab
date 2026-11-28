@@ -8,6 +8,7 @@ import { parseHash, useHash, type Route } from './router/hashRouter'
 import { editNoteKey, nextNewNoteKey } from './router/editorKeys'
 import { StorageNotices } from './features/data/StorageNotices'
 import { AutoBackupRunner } from './features/data/autoBackupState'
+import { SyncRunner } from './features/data/syncState'
 import { UpdatePrompt } from './pwa/UpdatePrompt'
 import { NotFoundPage } from './features/home/NotFoundPage'
 import { TodayPage } from './features/today/TodayPage'
@@ -114,6 +115,7 @@ function Shell() {
   return (
     <AssetLoaderContext.Provider value={loadAsset}>
     <AutoBackupRunner />
+    <SyncRunner />
     <AppShell route={route} notices={<StorageNotices />}>
       {ready ? (
         <Suspense

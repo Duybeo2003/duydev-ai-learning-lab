@@ -515,3 +515,47 @@ Ghi chú: `claude-api` chỉ được nạp một lần lúc lập kế hoạch.
   - chuyển repo sang **công khai**; bật Pages với nguồn GitHub Actions; chạy workflow `deploy-pages.yml` (run #1: build thành công, deploy thành công).
 - **Kiểm tra website thật** https://duybeo2003.github.io/duydev-ai-learning-lab/ bằng Chrome (script kiểm tra tạm, máy tính 1280×800 + điện thoại Pixel 7): HTTP 200; trang Hôm nay hiển thị; có CSP; **ghi được** (HTTPS có Web Locks, không rơi vào chế độ chỉ đọc); service worker scope đúng đường dẫn con và điều khiển trang; manifest đúng; mất mạng vẫn mở được cả trang tách gói; không vi phạm CSP, không request ra ngoài `duybeo2003.github.io`, không lỗi JS. Cả hai cấu hình: 11/11 mục đạt. Ảnh `live-pages-desktop.png`, `live-pages-mobile.png` (đã xem bản điện thoại).
 - **CHƯA CHẠY:** cài thật lên điện thoại (Thêm vào màn hình chính) — cần người dùng làm trên máy của mình.
+
+### M6 · Đồng bộ giữa các máy (Cloudflare Workers + D1, gói miễn phí); AI phía server chưa làm (2026-11-28)
+- **Đối chiếu trạng thái khi làm tiếp (phiên mới):** thư mục giờ là Git repo; `git status`: 29 file sửa + 14 mục mới, đều là việc M6 đang dở (máy chủ `server/`, mã đồng bộ, test, CLAUDE.md, README, ảnh chụp). Giữ nguyên tất cả. Lượt E2E toàn bộ chạy nền ở phiên trước đã xong trước khi phiên kết thúc (log đầy đủ trong `docs/evidence/e2e-m6.log`, exit 0); mọi file mã được sửa lần cuối trước lúc lượt đó bắt đầu (10:22:51). Chạy lại typecheck, lint, unit trên mã hiện tại: đạt.
+- **Quyết định của người dùng** (hỏi bằng AskUserQuestion): nơi host Cloudflare Workers + D1; đăng nhập bằng mã đồng bộ cá nhân; model Claude Opus 5.5; hạn mức chi phí: "tôi muốn dùng miễn phí". Claude API không có gói miễn phí → **chỉ làm đồng bộ (miễn phí)**, AI phía server chưa làm, ứng dụng vẫn "Chưa kết nối AI".
+- **Skill và nguồn:**
+  - `claude-api`: **nạp bằng Skill tool** khi bắt đầu M6 (theo kế hoạch); **đã áp dụng** cho việc chọn model và ước tính chi phí đưa vào câu hỏi (bảng giá Opus 5.5 $4/$20, Sonnet 5.5 $2/$10, Haiku 5.5 $0,10/$0,50 mỗi 1 triệu token). **Chưa áp dụng vào mã** vì phần AI không làm;
+  - `ai-lab-implementation`: theo vòng 7 bước (không nạp lại);
+  - `code-review`: **nạp bằng Skill tool**, forked, mức medium, phạm vi máy chủ + mã đồng bộ + CSP + E2E;
+  - `ai-lab-verification`: làm theo các bước đã nạp ở M3 (không nạp lại);
+  - đọc tài liệu Cloudflare bằng WebFetch: giới hạn Workers gói miễn phí (10 ms CPU, 100.000 request/ngày, 50 subrequest), D1 (500 MB/cơ sở dữ liệu, 2 MB/dòng, 100 tham số/câu, 50 truy vấn/lần gọi), `batch()` là giao dịch tuần tự, BLOB đọc ra là mảng số.
+- **Đã làm:**
+  - `server/`: Worker (`src/handler.ts`: `/v1/status`, `/v1/pull` theo trang, `/v1/push` theo lô với rev tăng trong cùng giao dịch, `/v1/assets` chia mảnh; xác thực Bearer so SHA-256 không lộ thời gian; CORS chỉ cho origin được phép), schema D1, `wrangler.jsonc`; `testing/sqliteD1.ts` (D1 giả lập bằng `node:sqlite`, `batch` là giao dịch);
+  - app: `storage/syncMerge.ts` (hàm thuần), `storage/syncClient.ts` (kéo → áp dụng qua `run`/`commit()` → đẩy theo lô ≤ 100 mục/512 KB → ảnh), lệnh reducer `sync/apply`, `features/data/syncState.ts` (tự đồng bộ: khi mở app, sau mỗi lần lưu 4 giây, khi có mạng lại, 5 phút một lần), `SyncPanel.tsx` (kết nối, chọn "dùng dữ liệu máy chủ"/"gộp", hỏi trước khi xóa nhiều, ngắt kết nối);
+  - CSP: `connect-src` thêm đúng origin `VITE_SYNC_URL` lúc build (ghi lý do ở CLAUDE.md quy tắc 10); workflow GitHub Pages đọc biến repo `VITE_SYNC_URL`, Node 24; E2E build với `http://localhost:4176`.
+- **Lỗi phát hiện khi tự kiểm thử (trước code-review):** máy chủ hiểu sai mốc kéo (`since=N` với `after` rỗng vẫn trả bản ghi của rev N) → unit test máy chủ bắt được, sửa điều kiện SQL; kiểu `Response(Uint8Array)` không hợp lệ với lib DOM; lỗi ở chính bài test tích hợp: đồng hồ thật (03:19Z) sớm hơn dữ liệu giả (08:00Z) nên bản ghi xóa "cũ hơn" và bị máy chủ từ chối đúng quy tắc → dùng đồng hồ giả tăng dần (và ghi vào README: đồng hồ các máy cần đúng giờ); kỳ vọng sai số mục đẩy (ghi chú + dòng hoạt động); ghi chú thử vượt giới hạn schema; file test tích hợp cần kiểu Node → tách `*.int.test.ts` + `tsconfig.int.json`.
+- **Code-review M6:** 10 phát hiện (9 quan trọng, 1 nhỏ). Đã sửa cả 10.
+
+  | # | Phát hiện | Cách sửa | Kiểm tra |
+  |---|---|---|---|
+  | 1 | Kéo đọc bản ghi rồi mới đọc rev → lần đẩy chen giữa bị bỏ sót vĩnh viễn | chụp rev trước, chỉ đọc bản ghi rev ≤ mốc | int test: chen một lần đẩy ngay trước câu SELECT → lần kéo sau nhận đủ |
+  | 2 | Ngắt kết nối/tắt tự đồng bộ trong lúc đang đồng bộ bị lần đồng bộ dở ghi đè (giữ lại mã đã quên) | ghi thiết lập dưới khóa `duydev-ai-lab:sync`, đọc lại và chỉ ghi khi vẫn là kết nối đó; `updateSyncConfig` cho giao diện | int test #2 |
+  | 3 | "Dùng dữ liệu máy chủ" xóa luôn nội dung minh họa (trái lời hộp thoại) | giữ mục `isSample` khi thay | unit + int test #1 |
+  | 4 | Ngưỡng hỏi trước khi xóa tính cả khóa hoạt động (tăng mãi) → "Xóa toàn bộ" lan đi không hỏi | chỉ tính mục xóa được; dọn khóa hoạt động đã bị cắt | int test #4 (1000 khóa hoạt động vẫn hỏi; đồng ý thì máy mới không còn chủ đề) |
+  | 5 | Lỗi ở lần đồng bộ đầu làm mất lựa chọn "dùng dữ liệu máy chủ" | lưu `pendingMode`, chỉ xóa khi kéo và áp dụng xong | int test #5 (mất mạng rồi có mạng lại) |
+  | 6 | Đo kích thước theo nội dung chứ không theo JSON gửi đi → 413 lặp mãi | đo `JSON.stringify(bản ghi)` | int test #6 (ghi chú nhiều `"`/xuống dòng bị bỏ qua và báo, phần còn lại vẫn đồng bộ) |
+  | 7 | Cùng thời điểm sửa, khác nội dung → đẩy qua đẩy lại mãi; gỡ liên kết không đổi `updatedAt` | phân xử chung hai phía (JSON lớn hơn thắng); gỡ liên kết thì cập nhật `updatedAt` | int test #7 (hai máy ra cùng bản, lần sau đẩy 0) |
+  | 8 | Thứ tự chủ đề vừa đổi chưa gửi bị thứ tự từ máy chủ ghi đè | không áp dụng thứ tự từ máy chủ khi thứ tự máy này đã đổi | int test #8 |
+  | 9 | Máy chủ bị tạo lại (rev về 0) → máy không đẩy lại dữ liệu | rev máy chủ nhỏ hơn mốc → đọc lại từ đầu, quên bản đồ hash | int test #9 |
+  | 10 | CLAUDE.md chưa ghi lý do nới `connect-src`, kiến trúc chưa cập nhật | cập nhật Phạm vi, Kiến trúc (sau M6), quy tắc 1, 8, 10 | đọc lại CLAUDE.md (bản reviewer thấy là bản cũ đầu phiên; file thật đã ở M5 và nay ở M6) |
+
+- **Kiểm tra trên mã M6 cuối cùng:**
+
+  | Lệnh | Kết quả |
+  |---|---|
+  | `npm run typecheck` | exit 0 (thêm `tsconfig.int.json`; `server/` thuộc `tsconfig.node.json`) |
+  | `npm run lint` | exit 0, 0 cảnh báo |
+  | `npm test` | 17 file, **177/177 đạt** (thêm máy chủ 5, `syncMerge.test.ts` 6, `syncClient.int.test.ts` 9) |
+  | `npm run build` | exit 0; có `VITE_SYNC_URL=https://…workers.dev` → `connect-src 'self' https://…workers.dev`; không có → `connect-src 'self'`; chunk chính 317,40 kB |
+  | `npm run validate:skills` | 0 lỗi, 2 cảnh báo (như cũ) |
+  | `npx playwright test e2e/sync-m6.spec.ts` | 2/2 đạt (desktop + mobile) |
+  | `npm run test:e2e` toàn bộ (10:22:51 → 10:29:40, 6,8 phút) | **98/98 đạt** (49 desktop + 49 mobile), exit 0; không có ca lỗi, chạy lại hay flaky trong log |
+- **E2E M6 (`e2e/sync-m6.spec.ts`):** máy chủ đồng bộ là chính handler của Worker chạy trên Node + SQLite ở cổng 4176 (không gọi dịch vụ ngoài); máy A và B là hai bối cảnh trình duyệt có kho riêng. Sai mã → "Mã đồng bộ không đúng."; A kết nối (máy chủ trống) → đẩy toàn bộ kèm 1 ảnh; B kết nối → chọn "Dùng dữ liệu trên máy chủ" → có đúng 12 chủ đề (không trùng), có ghi chú của A, ảnh hiện từ `blob:`; B sửa → tự đồng bộ (kiểm tra trên máy chủ) → A "Đồng bộ ngay" nhận bản sửa; A chuyển ghi chú vào thùng rác → B nhận (ghi chú nằm trong thùng rác, khôi phục được).
+- **Bằng chứng:** `docs/evidence/e2e-m6.log`, `playwright-report/index.html`; ảnh đã xem: `sync-panel-mobile.png`; ảnh khác: `sync-device-b-*.png`, `sync-panel-desktop.png`, `page-data-*.png`.
+- **CHƯA CHẠY:** **đưa máy chủ lên Cloudflare** (`wrangler whoami`: chưa đăng nhập — cần tài khoản Cloudflare của người dùng và đăng nhập trên trình duyệt) và thử đồng bộ thật giữa máy tính và điện thoại; đặt biến `VITE_SYNC_URL` và build lại GitHub Pages; AI phía server (người dùng chọn miễn phí); xử lý lệch đồng hồ giữa các máy (mới ghi trong README); E2E nhiều tab cùng đồng bộ (khóa `duydev-ai-lab:sync` có trong mã, chưa có ca riêng); code-review lần 2.

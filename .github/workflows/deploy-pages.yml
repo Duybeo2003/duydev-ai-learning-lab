@@ -22,7 +22,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
       - run: npm ci
       - name: Kiểm tra (typecheck, lint, unit test)
@@ -32,6 +32,9 @@ jobs:
           npm test
       - name: Build (có CSP và service worker)
         run: npm run build
+        env:
+          # Máy chủ đồng bộ (M6): đặt ở Settings → Secrets and variables → Actions → Variables. Trống = không đồng bộ.
+          VITE_SYNC_URL: ${{ vars.VITE_SYNC_URL }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

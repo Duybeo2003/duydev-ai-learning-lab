@@ -3,6 +3,8 @@ import { mkdirSync } from 'node:fs'
 
 export const DATA_KEY = 'duydev-ai-lab:data'
 export const ORIGIN = 'http://localhost:4173'
+/** Máy chủ đồng bộ thử của e2e/sync-m6.spec.ts (chạy trên máy, không phải dịch vụ ngoài). */
+export const SYNC_TEST_ORIGIN = 'http://localhost:4176'
 
 /**
  * Gắn bộ theo dõi cho một trang:
@@ -23,7 +25,9 @@ export async function watch(page: Page, requests: string[]) {
 export async function expectClean(page: Page, requests: string[]) {
   const csp = await page.evaluate(() => (window as unknown as { __csp?: string[] }).__csp ?? [])
   expect(csp, 'không có vi phạm CSP').toEqual([])
-  const external = requests.filter((url) => !url.startsWith(ORIGIN) && !url.startsWith('data:') && !url.startsWith('blob:'))
+  const external = requests.filter(
+    (url) => !url.startsWith(ORIGIN) && !url.startsWith(SYNC_TEST_ORIGIN) && !url.startsWith('data:') && !url.startsWith('blob:'),
+  )
   expect(external, 'không có request ra ngoài localhost').toEqual([])
 }
 

@@ -2,7 +2,7 @@
 
 Phần mềm ghi chú học tập dùng hằng ngày, để học AI, AI Automation và Claude Skills. Mở ra là trang **Hôm nay**: đang học gì, việc tiếp theo, cần ôn gì, và ô ghi nhanh.
 
-Ứng dụng chạy hoàn toàn trong trình duyệt, lưu dữ liệu bằng IndexedDB, **cài được thành ứng dụng (PWA) và mở được khi offline**. Không có backend, **chưa kết nối AI**, không chạy skill hay workflow. Bản nâng cấp làm theo `docs/redesign-plan.md`, chia thành các mốc M0–M6: M0–M5 đã xong, M6 (đồng bộ và AI phía server) chờ bạn quyết định. README mô tả những gì đã chạy được.
+Ứng dụng chạy hoàn toàn trong trình duyệt, lưu dữ liệu bằng IndexedDB, **cài được thành ứng dụng (PWA) và mở được khi offline**. Không có backend, **chưa kết nối AI**, không chạy skill hay workflow. Bản nâng cấp làm theo `docs/redesign-plan.md`, chia thành các mốc M0–M6: M0–M5 đã xong; M6 đã có đồng bộ giữa các máy (máy chủ riêng trên Cloudflare, miễn phí), còn AI phía server chưa bật. README mô tả những gì đã chạy được.
 
 ## Chạy thử
 
@@ -53,13 +53,39 @@ Bản đang chạy: **https://duybeo2003.github.io/duydev-ai-learning-lab/** (re
 
 Lưu ý: dữ liệu trên điện thoại là kho riêng (theo địa chỉ). Chuyển dữ liệu giữa máy tính và điện thoại bằng "Xuất bản sao lưu" rồi "Nhập" (chưa có đồng bộ tự động; đó là mốc M6). Site trên GitHub Pages là công khai, nhưng dữ liệu học không nằm trên đó: dữ liệu chỉ ở trong trình duyệt của bạn.
 
+## Đồng bộ giữa các máy (M6)
+
+Đồng bộ ghi chú, lộ trình, tài liệu, phiên học, ôn tập và ảnh giữa máy tính và điện thoại, qua **máy chủ riêng của bạn** trên Cloudflare (Workers + D1, **gói miễn phí**). Mã máy chủ nằm trong `server/`. Ứng dụng chỉ gửi dữ liệu tới máy chủ này sau khi bạn tự kết nối từng máy.
+
+**Dựng máy chủ (một lần, trên máy tính):**
+
+1. Tạo tài khoản Cloudflare miễn phí (không cần thẻ), rồi trong thư mục dự án: `cd server` và `npx wrangler login` (mở trình duyệt để đăng nhập).
+2. `npx wrangler d1 create duydev-ai-lab-sync` → chép `database_id` vào `server/wrangler.jsonc` (thay `CHUA_TAO`).
+3. `npx wrangler d1 migrations apply duydev-ai-lab-sync --remote` (tạo bảng).
+4. Tạo **mã đồng bộ** dài (ít nhất 24 ký tự, ví dụ `node -e "console.log(crypto.randomBytes(32).toString('base64url'))"`), cất vào trình quản lý mật khẩu, rồi `npx wrangler secret put SYNC_TOKEN` và dán mã khi được hỏi. Mã không nằm trong mã nguồn hay trong Git.
+5. `npx wrangler deploy` → ghi lại địa chỉ dạng `https://duydev-ai-lab-sync.<tên-bạn>.workers.dev`.
+6. Cho bản trên GitHub Pages gọi được máy chủ: repo → Settings → Secrets and variables → Actions → **Variables** → `VITE_SYNC_URL` = địa chỉ ở bước 5; rồi chạy lại workflow "Đưa lên GitHub Pages". (CSP của trang chỉ mở đúng địa chỉ này.)
+
+**Dùng:** trang Dữ liệu và cài đặt → "Đồng bộ giữa các máy" → nhập địa chỉ và mã → "Kết nối máy này".
+- Máy đầu tiên đẩy toàn bộ dữ liệu lên. Máy sau (máy chủ đã có dữ liệu) chọn **"Dùng dữ liệu trên máy chủ"** (nên chọn cho máy mới: thay dữ liệu học của máy đó bằng dữ liệu máy chủ, tránh trùng 12 chủ đề gợi ý; nội dung minh họa giữ nguyên) hoặc **"Gộp"**.
+- Mặc định **tự đồng bộ** vài giây sau mỗi lần lưu, khi mở app, khi có mạng trở lại và 5 phút một lần khi trang đang mở; tắt được, khi đó chỉ đồng bộ khi bấm "Đồng bộ ngay".
+- Nếu máy này thiếu nhiều mục so với lần đồng bộ trước (vd. sau "Xóa toàn bộ dữ liệu"), ứng dụng **hỏi** trước khi xóa chúng trên mọi máy, hoặc cho lấy lại từ máy chủ.
+- "Ngắt kết nối máy này" xóa mã khỏi máy đó; dữ liệu hai bên giữ nguyên. Mất máy: đổi mã bằng `npx wrangler secret put SYNC_TOKEN`.
+
+**Quy tắc và giới hạn:**
+- Bản sửa mới hơn thắng (theo thời điểm sửa), giống hợp nhất sao lưu, nên **đồng hồ các máy cần đúng giờ**. Hai máy sửa cùng một ghi chú khi chưa đồng bộ: giữ bản sửa sau.
+- Không đồng bộ nội dung minh họa, mốc sao lưu và thiết lập riêng của máy (giao diện, tự lưu, file tự sao lưu).
+- Gói miễn phí giới hạn CPU mỗi lần gọi, nên ứng dụng gửi theo lô nhỏ; một ghi chú lớn hơn khoảng 1,4 MB không đồng bộ được (ứng dụng báo rõ). Gói miễn phí đủ cho dùng cá nhân (100.000 lần gọi mỗi ngày, cơ sở dữ liệu tới 500 MB).
+
+**AI phía server: chưa bật.** Claude API tính tiền theo từng lần gọi (không có gói miễn phí), còn bạn chọn dùng miễn phí, nên ứng dụng vẫn "Chưa kết nối AI" và không gọi API nào. Khi nào muốn bật (model đã chọn: Claude Opus 5.5, ước tính khoảng $0,07 mỗi lần tóm tắt một tài liệu 5.000 từ), cần: API key đặt làm secret của Worker (không bao giờ ở frontend) và hạn mức chi phí mỗi tháng.
+
 ## Kiểm tra
 
 | Lệnh | Việc làm |
 |---|---|
 | `npm run typecheck` | Kiểm tra kiểu TypeScript (ứng dụng, cấu hình, E2E) |
 | `npm run lint` | oxlint |
-| `npm test` | Unit test Vitest cho logic dữ liệu, kho IndexedDB (dùng `fake-indexeddb`), số liệu, kiểm chứng skill, Markdown an toàn |
+| `npm test` | Unit test Vitest cho logic dữ liệu, kho IndexedDB (dùng `fake-indexeddb`), số liệu, kiểm chứng skill, Markdown an toàn, máy chủ đồng bộ (SQLite của Node thay D1) và đồng bộ hai máy |
 | `npm run test:e2e` | Playwright: tự build, chạy preview và kiểm tra trên desktop 1280×800 và mobile 390×844. Mặc định dùng Chrome đã cài; muốn dùng Edge thì đặt `PW_CHANNEL=msedge` |
 | `npm run validate:skills` | Kiểm tra frontmatter của 2 skill dự án trong `.claude/skills/` |
 
@@ -210,6 +236,6 @@ Các mốc đã duyệt trong `docs/redesign-plan.md`:
 2. ~~M3 Học hằng ngày~~: đã xong (trang chủ đề, phiên học, nhật ký, ôn tập, thống kê tuần và lịch nhiệt).
 3. ~~M4 Nội dung và an toàn dữ liệu~~: đã xong (thư viện tài liệu, ảnh trong ghi chú, sao lưu kèm ảnh, tự sao lưu vào file, lưu trữ lâu dài, nhắc sao lưu).
 4. ~~M5 PWA~~: đã xong (cài thành ứng dụng, chạy offline, thông báo bản mới). Đã đưa lên GitHub Pages: https://duybeo2003.github.io/duydev-ai-learning-lab/
-5. M6 (cần bạn quyết định nơi host, API key và hạn mức chi phí): đồng bộ giữa các máy, AI phía server.
+5. M6: ~~đồng bộ giữa các máy~~ đã xong (Cloudflare Workers + D1, gói miễn phí; xem mục "Đồng bộ giữa các máy"). AI phía server chờ bạn đồng ý trả phí API.
 
 Ngoài kế hoạch: xuất `SKILL.md` hoặc gói ZIP theo định dạng của nơi cài skill; nhập workflow từ file JSON của n8n.

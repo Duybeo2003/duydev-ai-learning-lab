@@ -32,6 +32,8 @@ export default defineConfig({
     command: 'npm run build && npm run preview -- --port 4173 --strictPort',
     url: 'http://localhost:4173',
     reuseExistingServer: false,
+    // Máy chủ đồng bộ thử (e2e/sync-m6.spec.ts tự chạy ở cổng 4176): CSP của bản build cho phép đúng origin này.
+    env: { VITE_SYNC_URL: 'http://localhost:4176' },
     timeout: 180_000,
   },
 })

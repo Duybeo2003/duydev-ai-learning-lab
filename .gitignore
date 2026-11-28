@@ -8,3 +8,8 @@ blob-report
 .vite
 *.tsbuildinfo
 .DS_Store
+
+# Cloudflare Wrangler (M6): trạng thái cục bộ và secret khi chạy thử — không đưa lên Git
+.wrangler
+.dev.vars
+.dev.vars.*
